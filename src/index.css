@@ -9,3 +9,269 @@ body {
   width: 100vw;
   height: 100vh;
 }
+
+/* ===========================================================================
+   SilverNorth Auth Screen (sleek black & white, futuristic)
+   =========================================================================== */
+
+.sn-auth-root {
+  position: fixed;
+  inset: 0;
+  background: #050506;
+  color: #F4F5F7;
+  overflow: hidden;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* Soft drifting white "aurora" glows for depth */
+.sn-aurora {
+  position: absolute;
+  width: 70vmax;
+  height: 70vmax;
+  top: -25vmax;
+  left: -15vmax;
+  background: radial-gradient(circle at center, rgba(255, 255, 255, 0.10), transparent 60%);
+  filter: blur(20px);
+  animation: snFloat 22s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.sn-aurora-2 {
+  top: auto;
+  left: auto;
+  right: -20vmax;
+  bottom: -28vmax;
+  background: radial-gradient(circle at center, rgba(150, 170, 210, 0.10), transparent 60%);
+  animation-duration: 28s;
+  animation-direction: reverse;
+}
+
+@keyframes snFloat {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50%      { transform: translate(6vmax, 4vmax) scale(1.12); }
+}
+
+/* Very faint dot matrix */
+.sn-auth-dots {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 26px 26px;
+  mask-image: radial-gradient(120% 120% at 50% 40%, #000 35%, transparent 80%);
+  -webkit-mask-image: radial-gradient(120% 120% at 50% 40%, #000 35%, transparent 80%);
+  pointer-events: none;
+}
+
+/* Scattered tactical streaks */
+.sn-streaks {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.sn-streak {
+  position: absolute;
+  height: 2px;
+  background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.85), transparent);
+  border-radius: 2px;
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.25);
+  transform-origin: center;
+}
+
+.sn-streak-thin {
+  height: 1px;
+  box-shadow: none;
+}
+
+.sn-auth-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(130% 130% at 50% 45%, transparent 50%, rgba(0, 0, 0, 0.85) 100%);
+  pointer-events: none;
+}
+
+/* Minimal top bar */
+.sn-topbar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  padding: 0 28px;
+  z-index: 3;
+}
+
+/* Center card layout */
+.sn-auth-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 70px 20px 20px;
+  z-index: 2;
+}
+
+.sn-card {
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+  background: rgba(18, 19, 22, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 18px;
+  padding: 34px 32px 30px;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  animation: snCardIn 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes snCardIn {
+  from { opacity: 0; transform: translateY(16px) scale(0.99); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Inputs */
+.sn-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px 15px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 10px;
+  color: #F8F9FB;
+  font-size: 15px;
+  outline: none;
+  transition: border-color 0.18s, box-shadow 0.18s, background 0.18s;
+}
+
+.sn-input::placeholder {
+  color: #5C616B;
+}
+
+.sn-input:focus {
+  border-color: rgba(255, 255, 255, 0.6);
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.sn-code-input {
+  text-align: center;
+  font-size: 26px;
+  letter-spacing: 0.4em;
+  padding-left: 0.4em;
+  font-weight: 600;
+}
+
+/* Buttons */
+.sn-btn-primary {
+  width: 100%;
+  padding: 14px;
+  background: #FFFFFF;
+  color: #0A0A0B;
+  border: none;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  transition: transform 0.06s, box-shadow 0.2s, opacity 0.2s;
+}
+
+.sn-btn-primary:hover:not(:disabled) {
+  box-shadow: 0 10px 30px rgba(255, 255, 255, 0.16);
+}
+
+.sn-btn-primary:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.sn-btn-primary:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.sn-link {
+  background: transparent;
+  border: none;
+  color: #8A8F98;
+  cursor: pointer;
+  font-size: 13px;
+  padding: 4px 0;
+  transition: color 0.18s;
+}
+
+.sn-link:hover:not(:disabled) {
+  color: #FFFFFF;
+}
+
+.sn-link:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.sn-fineprint {
+  margin: 16px 0 0;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: #5C616B;
+  text-align: center;
+}
+
+/* Error banner */
+.sn-error {
+  margin-bottom: 18px;
+  padding: 11px 13px;
+  background: rgba(255, 99, 99, 0.10);
+  border: 1px solid rgba(255, 99, 99, 0.30);
+  border-radius: 10px;
+  color: #FF9A9A;
+  font-size: 13px;
+  line-height: 1.4;
+  animation: snCardIn 0.25s ease;
+}
+
+/* Spinner */
+.sn-spinner {
+  width: 17px;
+  height: 17px;
+  border: 2px solid rgba(10, 10, 11, 0.25);
+  border-top-color: #0A0A0B;
+  border-radius: 50%;
+  animation: snSpin 0.7s linear infinite;
+}
+
+@keyframes snSpin {
+  to { transform: rotate(360deg); }
+}
+
+/* Success ring */
+.sn-success-ring {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.4);
+  animation: snSuccessPulse 1.6s ease-out infinite;
+}
+
+@keyframes snSuccessPulse {
+  0%   { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.35); }
+  70%  { box-shadow: 0 0 0 16px rgba(255, 255, 255, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0); }
+}
+
+@media (max-width: 520px) {
+  .sn-card { padding: 28px 22px 24px; }
+}
